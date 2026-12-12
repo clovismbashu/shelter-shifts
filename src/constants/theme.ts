@@ -5,7 +5,8 @@ export const colors = {
   card: '#FFFFFF',
   text: '#1F1B16',
   muted: '#6B645C',
-  border: '#E4DED6',
+  border: '#E4DED6', // decorative card borders only
+  control: '#857C73', // borders of interactive controls: at least 3:1 (WCAG 1.4.11)
   primary: '#C2410C', // warm orange, matches the shelter-cat theme
   primaryText: '#FFFFFF',
   disabled: '#D6D0C8',
@@ -13,7 +14,7 @@ export const colors = {
   emptyBg: '#FDECEC',
   short: '#A16207',
   shortBg: '#FEF6DD',
-  full: '#15803D',
+  full: '#166534', // 6.39:1 on fullBg (was #15803D, 4.496:1)
   fullBg: '#E8F6EC',
   warningBg: '#FDECEC',
   medicineBg: '#EAF1FD',

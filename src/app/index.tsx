@@ -82,7 +82,7 @@ function FilterRow({ label, value, onChange }: { label: string; value: boolean; 
         value={value}
         onValueChange={onChange}
         accessibilityLabel={label}
-        trackColor={{ true: colors.primary, false: colors.disabled }}
+        trackColor={{ true: colors.primary, false: colors.control }}
       />
     </View>
   );
