@@ -1,56 +1,75 @@
-# Welcome to your Expo app 👋
+# Shelter Shifts
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A prototype mobile app for planning volunteer shifts at a cat shelter. Volunteers find and sign up for shifts they are trained for, swap shifts without a group chat, and see notes about each cat. Drivers get everything they need for a vet trip in one place. The coordinator sees gaps in the week early.
 
-## Get started
+Built with Expo (SDK 58) and Expo Router. All data is hard-coded: there is no backend or login.
 
-1. Install dependencies
+## Run the app
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Requirements: Node.js 22.13 or newer.
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Then:
 
-### Other setup steps
+- press **`w`** to open it in a web browser, or
+- scan the QR code with **Expo Go** on an Android phone (same Wi-Fi network as the computer), or
+- press **`a`** to open it in an Android emulator.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Data is kept in memory only. Reload the app (press `r` in the terminal, or refresh the browser) to return to the starting data.
 
-## Learn more
+## Screens
 
-To learn more about developing your project with Expo, look at the following resources:
+| Screen | File | What it does |
+|---|---|---|
+| Week overview | `src/app/index.tsx` | Shifts grouped by day with staffing status (empty / needs people / full). Coordinator: banner with the number of shifts that need people. Volunteers: filter to tasks they are trained for. |
+| Shift detail | `src/app/shift/[id].tsx` | Sign up (blocked with an explanation when the shift is full or the volunteer is not trained), offer a swap, notes about each cat on the shift, vet trip details with maps and call buttons. Coordinator: trained people who are not on the shift, with a call button. |
+| My shifts & swap board | `src/app/my-shifts.tsx` | The volunteer's own shifts and open swap offers they can take. A person offering a swap stays on the shift until someone takes it. |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Trying it as different people
 
-## Join the community
+There is no login. Use the **"Viewing as"** buttons at the top of the week overview to switch between the demo personas:
 
-Join our community of developers creating universal apps.
+| Name | Role | Trained for |
+|---|---|---|
+| Sanna | Coordinator | Overview only (does not sign up) |
+| Aino | New volunteer | Feeding, cleaning |
+| Mikko | Experienced volunteer | Feeding, cleaning, medication |
+| Leena | Experienced volunteer | Feeding, cleaning, medication |
+| Jari | Driver | Vet driving |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Useful starting data (week of 14–18 December):
+
+| Shift | Start state | Shows |
+|---|---|---|
+| Tue 15 Dec, evening medication | 0/1 | Aino is blocked (not trained); Mikko can sign up |
+| Wed 16 Dec, morning feeding | 2/2 | A full shift; Leena has offered a swap |
+| Wed 16 Dec, vet trip: Miro | 1/1 (Jari) | Vet trip card and Miro's bite warning |
+| Fri 18 Dec, evening medication | 1/1 (Mikko) | Mikko's swap offer; Leena can take it |
+
+## Project structure
+
+```
+src/
+  app/            Screens (Expo Router: every file is a route)
+  components/     Shared UI: shift card, persona switcher, buttons, badges
+  constants/      Colours, spacing, touch target size
+  data/           Hard-coded people, cats, shifts and swap offers, plus rule helpers
+  state/          In-memory app state (React context)
+```
+
+## Accessibility
+
+- Staffing status is shown as text as well as colour.
+- Touch targets are at least 48 px high.
+- Text and control colours meet WCAG 2.2 AA contrast (4.5:1 for text, 3:1 for controls).
+
+## Checks
+
+```bash
+npx expo lint
+npx tsc --noEmit
+```
