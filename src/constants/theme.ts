@@ -1,65 +1,28 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://unistyl.es/), etc.
- */
+// One small palette. Staffing colours are always paired with a text label,
+// so the status never depends on colour alone.
+export const colors = {
+  background: '#F6F4F1',
+  card: '#FFFFFF',
+  text: '#1F1B16',
+  muted: '#6B645C',
+  border: '#E4DED6',
+  primary: '#C2410C', // warm orange, matches the shelter-cat theme
+  primaryText: '#FFFFFF',
+  disabled: '#D6D0C8',
+  empty: '#B91C1C',
+  emptyBg: '#FDECEC',
+  short: '#A16207',
+  shortBg: '#FEF6DD',
+  full: '#15803D',
+  fullBg: '#E8F6EC',
+  warningBg: '#FDECEC',
+  medicineBg: '#EAF1FD',
+  medicine: '#1D4ED8',
+  infoBg: '#F1EFEC',
+};
 
-import '@/global.css';
+export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 };
+export const radius = { sm: 8, md: 12, pill: 999 };
 
-import { Platform } from 'react-native';
-
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
-} as const;
-
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
-
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: 'var(--font-display)',
-    serif: 'var(--font-serif)',
-    rounded: 'var(--font-rounded)',
-    mono: 'var(--font-mono)',
-  },
-});
-
-export const Spacing = {
-  half: 2,
-  one: 4,
-  two: 8,
-  three: 16,
-  four: 24,
-  five: 32,
-  six: 64,
-} as const;
-
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
-export const MaxContentWidth = 800;
+/** Minimum touch target (Apple HIG 44pt, Material 48dp). */
+export const TOUCH = 48;
